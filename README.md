@@ -1,15 +1,11 @@
 # PhishGuard
 
-Small Django + React app that flags emails sent from look-alike domains.
-
+A  Django + React IDS app
 ## Backend (Python 3.10+)
 ```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+cd backend    
 pip install -r requirements.txt
 cp .env.example .env             # Windows: copy .env.example .env
-# edit .env: set DJANGO_SECRET_KEY and API_KEY
 python manage.py migrate         # creates tables and seeds trusted domains
 python manage.py createsuperuser # login for the dashboard
 python manage.py test
@@ -23,7 +19,7 @@ npm install
 npm run dev                      # http://localhost:5173
 ```
 
-## API
+## Exemple API 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/analyze/ \
   -H "Content-Type: application/json" -H "X-API-Key: change-me" \
@@ -39,29 +35,9 @@ In **Rules**, add words, phrases or regular expressions. They are checked agains
 and body (case-insensitive). Any active match turns the verdict into `alert`; the response
 lists `matched_rules` and `reasons`.
 
-## n8n
-1. Import `n8n/phisherguard_workflow.json`.
-2. Add your IMAP credentials to **Email Trigger**.
-3. In **Analyze**, set the same API key as in `.env`.
-4. Replace the **Alert** and **Safe** nodes with your actions.
 
-If n8n runs in Docker, use `http://host.docker.internal:8000/api/analyze/` and run
-`python manage.py runserver 0.0.0.0:8000` (on Linux, also start the container with
-`--add-host=host.docker.internal:host-gateway`). n8n Cloud cannot reach your localhost.
 
-## Optional BERT scorer
-`pip install -r requirements-bert.txt`, then set `USE_BERT=true`. An email is flagged if
-either scorer passes its threshold. `BERT_THRESHOLD=0.95` is a placeholder, **not calibrated**:
-run your evaluation script and put the best value in `.env`.
 
-## Limitations
-- Subject and body are only checked against your pattern rules; broad rules cause false alerts.
-- A domain that is not similar to any trusted one is "safe", even if it is malicious
-  (for example `paypal.com.evil.net` is read as `evil.net`).
-- Similar legitimate domains can raise false alerts: add them to the trusted list.
-- The sender address can be spoofed; an exact match is not proof (check SPF/DKIM/DMARC).
-- Two-level suffixes use a short built-in list.
-- For production: set `DJANGO_DEBUG=false`, use HTTPS and a real web server.
 
 ## Job applications
 The public page `/apply` (a simulation, no login) collects name, email, phone, position,
@@ -72,5 +48,4 @@ The description is also checked against pattern rules.
 Files are kept in `backend/private_uploads/`; only safe ones can be downloaded.
 These are static checks, **not an antivirus**: scan files before opening them.
 
-n8n can submit too: `POST /api/applications/` as multipart form data with the `X-API-Key`
-header and fields `full_name`, `email`, `phone`, `position`, `description`, `cv`.
+
