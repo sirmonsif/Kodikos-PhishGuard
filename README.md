@@ -74,3 +74,17 @@ Files are kept in `backend/private_uploads/`; only safe ones can be downloaded.
 These are static checks, **not an antivirus**: scan files before opening them.
 
 
+
+
+## video demo : 
+
+https://drive.google.com/file/d/188U8uEdsWSoSapr32jfxE3KX7oY1-mjB/view?usp=sharing
+
+
+## video demo : 
+
+make sure the api key same in n8n and the ngrock same in api call in n8n 
+
+
+
+
