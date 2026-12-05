@@ -16,8 +16,33 @@ python manage.py runserver
 ```bash
 cd frontend
 npm install
-npm run dev                      # http://localhost:5173
+npm run dev
+
+                   # http://localhost:5173
 ```
+
+## N8N ()
+```bash
+website : cybersec.app.n8n.cloud
+email :r.benhafri@esi-sba.dz
+password: Cybersec28
+
+
+click on execute each time and the frontend and backend and ngrock always on
+```
+
+
+## Ngrock ()
+```bash
+
+i use it to help in the n8n webhooks work
+
+ngrok http 8000
+
+
+```
+
+
 
 ## Exemple API 
 ```bash
