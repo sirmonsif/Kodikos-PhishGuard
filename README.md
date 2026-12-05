@@ -83,7 +83,7 @@ https://drive.google.com/file/d/188U8uEdsWSoSapr32jfxE3KX7oY1-mjB/view?usp=shari
 
 ## video demo : 
 
-make sure the api key same in n8n and the ngrock same in api call in n8n 
+make sure the api key same in n8n and the ngrock same in api call in n8n , also if ther;s problem in ngrock please make sure it's under allowed hosts
 
 
 
