@@ -24,8 +24,6 @@ npm run dev
 ## N8N ()
 ```bash
 website : cybersec.app.n8n.cloud
-email :r.benhafri@esi-sba.dz
-password: Cybersec28
 
 
 click on execute each time and the frontend and backend and ngrock always on
